@@ -1,0 +1,73 @@
+/* Crisis / medical disclaimer footer. Designed to be persistent but
+   non-intrusive: small type, muted colors, no red/alarm styling that
+   would spike anxiety, but always present and never dismissible. */
+.crisis-disclaimer {
+  flex-shrink: 0;
+  width: 100%;
+  background-color: var(--disclaimer-bg);
+  border-top: 1px solid var(--border-color);
+  padding: 10px 16px;
+}
+
+.crisis-disclaimer__inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.crisis-disclaimer__icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--disclaimer-text);
+}
+
+.crisis-disclaimer__text {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--disclaimer-text);
+  margin: 0;
+}
+
+.crisis-disclaimer__text strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.crisis-disclaimer__link {
+  color: var(--disclaimer-link);
+  text-decoration: underline;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.crisis-disclaimer__link:hover {
+  color: var(--primary-color);
+}
+
+/* On the dark Level 5 chat theme, keep the footer readable rather than
+   inheriting the dark background. It stays visually separate on purpose. */
+.theme-level-5 + .crisis-disclaimer,
+.crisis-disclaimer.crisis-disclaimer--on-dark {
+  background-color: #111827;
+  border-top-color: #374151;
+}
+
+.crisis-disclaimer--on-dark .crisis-disclaimer__text,
+.crisis-disclaimer--on-dark .crisis-disclaimer__icon {
+  color: #9ca3af;
+}
+
+.crisis-disclaimer--on-dark .crisis-disclaimer__link {
+  color: #d1d5db;
+}
+
+@media (max-width: 480px) {
+  .crisis-disclaimer__inner {
+    text-align: left;
+  }
+}

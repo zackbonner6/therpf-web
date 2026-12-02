@@ -1,0 +1,574 @@
+/* ---------- Home (the lobby) ---------- */
+.home-screen {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 24px;
+  overflow-y: auto;
+}
+
+.home-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.home-streak-badge {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.home-checkin-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  min-height: 24px;
+}
+
+.home-checkin-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.home-mood-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-mood-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-white);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.home-mood-btn:hover {
+  border-color: var(--primary-color);
+}
+
+.home-mood-btn.selected {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* On dark themes, --bg-white and --bg-light are too close in value for
+   the checkin card / mood pills to read as distinct surfaces against a
+   near-black page background — bump them with a translucent white
+   overlay instead of relying on the theme's own (very dark) surface
+   colors. */
+[data-theme='dark'] .home-checkin-card,
+[data-theme='warm'] .home-checkin-card,
+[data-theme='forest'] .home-checkin-card,
+[data-theme='dusk'] .home-checkin-card,
+[data-theme='midnight'] .home-checkin-card {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .home-mood-btn,
+[data-theme='warm'] .home-mood-btn,
+[data-theme='forest'] .home-mood-btn,
+[data-theme='dusk'] .home-mood-btn,
+[data-theme='midnight'] .home-mood-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .home-mood-btn:hover,
+[data-theme='warm'] .home-mood-btn:hover,
+[data-theme='forest'] .home-mood-btn:hover,
+[data-theme='dusk'] .home-mood-btn:hover,
+[data-theme='midnight'] .home-mood-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.home-mood-emoji {
+  font-size: 1rem;
+}
+
+.home-checkin-note-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.home-checkin-note-input {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+.home-checkin-done {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 0;
+}
+
+.home-checkin-done-meta {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.home-export-link {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.home-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.home-date {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.home-primary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #6d28d9 100%);
+  border-radius: 16px;
+  padding: 28px 32px;
+  color: white;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.home-primary-card h2 {
+  color: white;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.home-primary-card p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0;
+}
+
+.home-primary-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.home-primary-card .btn-primary {
+  background-color: white;
+  color: var(--primary-color);
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.home-primary-card .btn-primary:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.home-blindspot-flag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.home-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.home-section-heading .lp-section-title {
+  margin-bottom: 0;
+}
+
+.home-view-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.home-view-link:hover {
+  text-decoration: underline;
+}
+
+.home-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+@media (max-width: 640px) {
+  .home-two-col {
+    grid-template-columns: 1fr;
+  }
+  .home-primary-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.home-empty-note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Home is deliberately no longer a Life Planner dashboard — see
+   Home.jsx. It's just the hero reflection card + real check-in/streak,
+   plus a single line pointing at Life Planner as a preview. This keeps
+   Home a lot emptier than it used to be, on purpose. */
+.home-screen--focused {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.home-primary-card--hero {
+  padding: 40px 36px;
+  margin-bottom: 28px;
+}
+
+.home-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.home-lifeplanner-link {
+  margin-top: 0;
+}
+
+/* ---------- Life Planner (roadmap preview) ---------- */
+.life-planner-screen {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 24px;
+  overflow-y: auto;
+}
+
+.life-planner-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.life-planner-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 4px;
+}
+
+.life-planner-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.preview-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6d28d9;
+  background-color: #ede9fe;
+  border: 1px solid #ddd6fe;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.life-planner-loading {
+  color: var(--text-secondary);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.life-planner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lp-section-title {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.lp-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .lp-card-grid,
+  .lp-card-grid--three {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lp-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.lp-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.lp-card-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.lp-card-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.lp-card-progress-track {
+  height: 6px;
+  border-radius: 4px;
+  background-color: var(--border-color);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.lp-card-progress-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+}
+
+.lp-journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lp-journal-entry {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.lp-journal-entry-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.lp-journal-date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lp-journal-mood {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.lp-journal-excerpt {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.lp-list-card ul {
+  list-style: none;
+}
+
+.lp-inline-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lp-inline-list li:last-child {
+  border-bottom: none;
+}
+
+.lp-list-meta {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.lp-patterns-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.lp-patterns-progress {
+  flex: 1;
+}
+
+.life-planner-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 24px;
+  margin-top: auto;
+}
+
+/* ---------- Patterns (roadmap preview) ---------- */
+.patterns-screen {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 24px;
+  overflow-y: auto;
+}
+
+.patterns-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .patterns-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.patterns-column {
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.patterns-column--good {
+  background-color: #f0fdf4;
+  border-color: #d1fae5;
+}
+
+.patterns-column--rough {
+  background-color: #fef2f2;
+  border-color: #fee2e2;
+}
+
+.patterns-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.patterns-column-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.patterns-column-count {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.patterns-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 0.9rem;
+}
+
+.patterns-stat:last-of-type {
+  border-bottom: none;
+}
+
+.patterns-stat-label {
+  color: var(--text-secondary);
+}
+
+.patterns-stat-value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.patterns-note {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.patterns-footnote {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 16px;
+}

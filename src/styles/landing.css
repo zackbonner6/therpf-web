@@ -1,0 +1,497 @@
+/* ---------------------------------------------------------------------
+ * Marketing landing page (the WELCOME screen). Ported from the original
+ * legacy/index.html. Uses the shared design tokens from theme.css /
+ * global.css instead of redefining --primary-color etc. — this page is
+ * NOT boxed inside .app-container like the rest of the app; it renders
+ * full-bleed, with its own header/footer, and the crisis disclaimer
+ * appended at the end (see LandingPage.jsx).
+ * ---------------------------------------------------------------------
+ */
+
+.landing-page {
+  background-color: var(--bg-white);
+}
+
+.landing-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.landing-page section {
+  padding: 80px 0;
+}
+
+.landing-section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 64px;
+}
+
+.landing-section-header h2 {
+  margin-bottom: 16px;
+}
+
+/* ---------- Header ---------- */
+.landing-header {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.landing-header .landing-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.landing-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.landing-logo-img {
+  height: 40px;
+  width: auto;
+  transition: filter 0.2s ease;
+}
+
+[data-theme='dark'] .landing-logo-img,
+[data-theme='warm'] .landing-logo-img,
+[data-theme='forest'] .landing-logo-img,
+[data-theme='dusk'] .landing-logo-img,
+[data-theme='midnight'] .landing-logo-img {
+  filter: brightness(0) invert(1);
+}
+
+.landing-nav {
+  display: none;
+}
+
+.landing-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.landing-nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: color var(--transition-speed) ease;
+}
+
+.landing-nav a:hover {
+  color: var(--primary-color);
+}
+
+/* ---------- Hero ---------- */
+#landing-hero {
+  background-color: var(--bg-light);
+  text-align: center;
+  padding: 100px 0;
+}
+
+#landing-hero h1 {
+  font-size: 3rem;
+  max-width: 700px;
+  margin: 0 auto 16px;
+}
+
+#landing-hero p {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.landing-hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---------- How It Works ---------- */
+.landing-steps-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.landing-step-card {
+  background-color: var(--bg-light);
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.landing-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  width: 64px;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 50%;
+  margin-bottom: 24px;
+}
+
+.landing-step-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.landing-step-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+/* ---------- Experience (interactive slider) ---------- */
+#landing-experience {
+  background-color: var(--level-bg, var(--bg-light));
+  padding: 100px 0;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.landing-experience-card {
+  background-color: var(--bg-white);
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.landing-experience-card h3 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+  /* The card is always --bg-white, so never use --level-text here: level 5
+     sets it to a light color meant for a dark level background. */
+  color: var(--text-primary);
+}
+
+.landing-experience-card .landing-experience-description {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  min-height: 40px;
+}
+
+.landing-experience-preview {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--bg-light);
+  min-height: 50px;
+}
+
+.landing-experience-slider-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 32px;
+}
+
+.landing-experience-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+.landing-experience-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--level-accent, var(--primary-color));
+  cursor: pointer;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-speed) ease;
+}
+
+.landing-experience-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--level-accent, var(--primary-color));
+  cursor: pointer;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-speed) ease;
+}
+
+.landing-experience-cta {
+  background-color: var(--level-accent, var(--primary-color)) !important;
+}
+
+/* ---------- Testimonials ---------- */
+.landing-testimonials-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.landing-testimonial-card {
+  background-color: var(--bg-light);
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.landing-testimonial-card .landing-testimonial-quote {
+  font-style: italic;
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+}
+
+.landing-testimonial-author {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.landing-testimonial-author span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Pricing ---------- */
+.landing-pricing-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.landing-pricing-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+}
+
+.landing-pricing-card.popular {
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.landing-pricing-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.landing-pricing-card .landing-price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.landing-pricing-card .landing-price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.landing-pricing-card ul {
+  list-style: none;
+  margin: 32px 0;
+  text-align: left;
+}
+
+.landing-pricing-card li {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.landing-pricing-card li svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-color);
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.landing-pricing-card .btn {
+  width: 100%;
+}
+
+/* ---------- FAQ ---------- */
+#landing-faq {
+  background-color: var(--bg-light);
+}
+
+.landing-faq-container {
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+.landing-faq-item {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.landing-faq-item summary {
+  font-weight: 600;
+  padding: 20px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.landing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq-item summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  transition: transform var(--transition-speed) ease;
+}
+
+.landing-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.landing-faq-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+/* ---------- CTA ---------- */
+#landing-cta {
+  background-color: var(--secondary-color);
+  padding: 80px 0;
+}
+
+#landing-cta .landing-container {
+  background-image: linear-gradient(135deg, var(--primary-color) 0%, #6d28d9 100%);
+  border-radius: 16px;
+  padding: 64px 48px;
+  text-align: center;
+}
+
+#landing-cta h2 {
+  margin-bottom: 16px;
+  color: white;
+}
+
+#landing-cta p {
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+
+/* ---------- Footer ---------- */
+.landing-footer {
+  background-color: var(--secondary-color);
+  color: #9ca3af;
+  padding: 64px 0 0;
+}
+
+.landing-footer-grid {
+  display: grid;
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.landing-footer-wordmark {
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.landing-footer-col h5 {
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.landing-footer-col ul {
+  list-style: none;
+}
+
+.landing-footer-col li {
+  margin-bottom: 12px;
+}
+
+.landing-footer-col a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+.landing-footer-col a:hover {
+  color: white;
+}
+
+.landing-footer-bottom {
+  border-top: 1px solid #374151;
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* The crisis disclaimer sits directly after the marketing footer here —
+   not fixed/sticky, since this is a long scrolling page rather than the
+   boxed single-screen app experience. It's still present on every page,
+   just not pinned to the viewport on this one. */
+.landing-page .crisis-disclaimer {
+  border-top: 1px solid #374151;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  .landing-nav {
+    display: block;
+  }
+  .landing-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .landing-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .landing-pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .landing-footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  #landing-hero h1 {
+    font-size: 3.75rem;
+  }
+  .landing-testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .landing-pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

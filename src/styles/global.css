@@ -1,0 +1,310 @@
+/* Base reset + app shell. Ported from legacy/chat.html's inline <style>. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+button {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-speed) ease;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--bg-white);
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.23);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: var(--bg-white);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-light);
+  border-color: #d1d5db;
+}
+
+.btn-text-link {
+  display: inline-block;
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.btn-text-link:hover {
+  text-decoration: underline;
+}
+
+/* In-app nav: persistent way to jump between Reflect and Life Planner
+   from anywhere in the boxed app experience (not shown on the marketing
+   LandingPage, which has its own header). */
+.in-app-nav {
+  flex-shrink: 0;
+  width: 100%;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.in-app-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-white);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-color);
+}
+
+.theme-picker {
+  position: relative;
+}
+
+.theme-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+}
+
+.theme-picker-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 20;
+}
+
+.theme-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.theme-picker-option:hover {
+  background-color: var(--bg-light);
+}
+
+.theme-picker-option.active {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.in-app-nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.in-app-nav-logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.in-app-nav-logo img {
+  height: 26px;
+  width: auto;
+  transition: filter 0.2s ease;
+}
+
+/* Logo artwork is black line-art on a transparent background — invert it
+   to white on the two dark nav backgrounds so it's actually visible
+   instead of vanishing into the dark bar. */
+[data-theme='dark'] .in-app-nav-logo img,
+[data-theme='warm'] .in-app-nav-logo img,
+[data-theme='forest'] .in-app-nav-logo img,
+[data-theme='dusk'] .in-app-nav-logo img,
+[data-theme='midnight'] .in-app-nav-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.in-app-nav-tabs {
+  display: flex;
+  gap: 4px;
+  background-color: var(--bg-light);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.in-app-nav-tab {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.in-app-nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.in-app-nav-tab.active {
+  background-color: var(--bg-white);
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* App shell: main content area grows, disclaimer footer stays pinned. */
+.app-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  min-height: 600px;
+  max-height: 900px;
+  background: var(--bg-white);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: max-width 0.3s ease, opacity 0.4s ease,
+    background-color var(--transition-speed) ease;
+}
+
+.app-container--wide {
+  max-width: 1080px;
+  max-height: none;
+}
+
+/* ---- Appearance panel: mode + accent ---- */
+.theme-panel { width: 280px; padding: 16px; display: flex; flex-direction: column; gap: 10px; right: 0; }
+.theme-panel-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.theme-mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.theme-mode-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px;
+  border-radius: 12px; border: 1px solid var(--border-color); background: transparent;
+  color: var(--text-primary); font-size: 0.78rem; cursor: pointer;
+}
+.theme-mode-btn.active { border-color: var(--primary-color); background: var(--primary-light); }
+.theme-accent-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.theme-accent-dot {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+.theme-accent-dot.active { border-color: var(--bg-white); box-shadow: 0 0 0 2px var(--primary-color); }
+.theme-accent-custom {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-primary);
+  padding: 3px 10px 3px 4px; border: 1px solid var(--border-color); border-radius: 999px; cursor: pointer;
+}
+.theme-accent-custom input { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.theme-panel-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--text-secondary); }

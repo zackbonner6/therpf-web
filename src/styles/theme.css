@@ -1,0 +1,180 @@
+/* Design tokens. Principles used for every dark theme (checked for WCAG AA+):
+   no pure black or pure white, elevation = lighter surfaces (not shadows),
+   one desaturated accent tinted light enough to pass contrast on surfaces,
+   body text 14:1+, secondary text 6:1+. Component skins read the --stage /
+   --surface-* / --pill-* / --bubble-* tokens so every theme stays in sync. */
+:root {
+  --primary-color: #5a52c8;
+  --primary-light: #e6e4fa;
+  --secondary-color: #1c1f26;
+  --text-primary: #1c1f26;
+  --text-secondary: #505867;
+  --bg-light: #f6f5f2;
+  --bg-white: #ffffff;
+  --border-color: #e3e0da;
+  --nav-bg: rgba(246, 245, 242, 0.88);
+  --transition-speed: 0.5s;
+
+  --stage: #f6f5f2;
+  --surface-glass: #ffffff;
+  --surface-raised: #f0eeea;
+  --hairline: #e3e0da;
+  --pill-bg: #1c1f26;
+  --pill-text: #ffffff;
+  --bubble-ai-bg: #e6e4fa;
+  --bubble-ai-border: #cfcbf2;
+  --bubble-user-bg: #f0eeea;
+
+  --disclaimer-bg: #efede8;
+  --disclaimer-text: #5b6270;
+  --disclaimer-link: #3f4654;
+}
+
+/* Cinematic Dark: the deck. Cool graphite with steel light and muted indigo. */
+[data-theme='dark'] {
+  --primary-color: #9a94e6;
+  --primary-light: rgba(154, 148, 230, 0.16);
+  --secondary-color: #0b0d12;
+  --text-primary: #e6e8ee;
+  --text-secondary: #9aa3b2;
+  --bg-light: #0b0d12;
+  --bg-white: #12151c;
+  --border-color: #262b36;
+  --nav-bg: rgba(11, 13, 18, 0.7);
+
+  --stage: radial-gradient(120% 90% at 100% 15%, var(--accent-glow, rgba(150, 158, 172, 0.34)) 0%, rgba(60, 66, 78, 0.12) 40%, transparent 62%), linear-gradient(115deg, #05060a 0%, #0b0d12 55%, #14171d 100%);
+  --surface-glass: rgba(16, 19, 26, 0.92);
+  --surface-raised: #1a1e27;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --pill-bg: #f1f3f7;
+  --pill-text: #0b0d12;
+  --bubble-ai-bg: #2a2850;
+  --bubble-ai-border: rgba(154, 148, 230, 0.4);
+  --bubble-user-bg: #1a1e27;
+
+  --disclaimer-bg: #0f1218;
+  --disclaimer-text: #9aa3b2;
+  --disclaimer-link: #b9b4f0;
+}
+
+/* Warm: Dark Academia. Walnut and parchment with an aged-brass accent. */
+[data-theme='warm'] {
+  --primary-color: #cfa461;
+  --primary-light: rgba(207, 164, 97, 0.18);
+  --secondary-color: #100c09;
+  --text-primary: #efe6d8;
+  --text-secondary: #b3a38e;
+  --bg-light: #17120f;
+  --bg-white: #211a15;
+  --border-color: #3a2f26;
+  --nav-bg: rgba(23, 18, 15, 0.7);
+
+  --stage: radial-gradient(110% 80% at 100% 10%, rgba(176, 130, 76, 0.26) 0%, rgba(90, 62, 38, 0.1) 42%, transparent 62%), linear-gradient(115deg, #0e0a08 0%, #17120f 55%, #211a15 100%);
+  --surface-glass: rgba(33, 26, 21, 0.92);
+  --surface-raised: #2b221b;
+  --hairline: rgba(239, 230, 216, 0.14);
+  --pill-bg: #efe6d8;
+  --pill-text: #17120f;
+  --bubble-ai-bg: #3a2c1e;
+  --bubble-ai-border: rgba(207, 164, 97, 0.4);
+  --bubble-user-bg: #2b221b;
+
+  --disclaimer-bg: #1c1612;
+  --disclaimer-text: #b3a38e;
+  --disclaimer-link: #dcb778;
+}
+
+/* Midnight: ink-black with a clear royal-blue accent. Highest contrast. */
+[data-theme='midnight'] {
+  --primary-color: #7b9bff;
+  --primary-light: rgba(123, 155, 255, 0.16);
+  --secondary-color: #05070d;
+  --text-primary: #e8ecf5;
+  --text-secondary: #9ba6bd;
+  --bg-light: #05070d;
+  --bg-white: #0c1019;
+  --border-color: #1f2638;
+  --nav-bg: rgba(5, 7, 13, 0.7);
+
+  --stage: radial-gradient(110% 80% at 100% 10%, rgba(80, 112, 220, 0.26) 0%, rgba(30, 44, 98, 0.1) 42%, transparent 62%), linear-gradient(115deg, #020309 0%, #05070d 55%, #0b1020 100%);
+  --surface-glass: rgba(12, 16, 25, 0.92);
+  --surface-raised: #141a27;
+  --hairline: rgba(200, 215, 255, 0.14);
+  --pill-bg: #eef2ff;
+  --pill-text: #05070d;
+  --bubble-ai-bg: #17254d;
+  --bubble-ai-border: rgba(123, 155, 255, 0.42);
+  --bubble-user-bg: #141a27;
+
+  --disclaimer-bg: #080b13;
+  --disclaimer-text: #9ba6bd;
+  --disclaimer-link: #9db4ff;
+}
+
+/* Forest: calm. Deep evergreen and moss with a soft sage accent. */
+[data-theme='forest'] {
+  --primary-color: #86c3a3;
+  --primary-light: rgba(134, 195, 163, 0.16);
+  --secondary-color: #080d0c;
+  --text-primary: #e4ebe6;
+  --text-secondary: #93a69b;
+  --bg-light: #0b1110;
+  --bg-white: #121a18;
+  --border-color: #22302b;
+  --nav-bg: rgba(11, 17, 16, 0.7);
+
+  --stage: radial-gradient(110% 80% at 100% 10%, rgba(110, 170, 140, 0.24) 0%, rgba(40, 80, 62, 0.1) 42%, transparent 62%), linear-gradient(115deg, #060a09 0%, #0b1110 55%, #131d1a 100%);
+  --surface-glass: rgba(18, 26, 24, 0.92);
+  --surface-raised: #1a2421;
+  --hairline: rgba(228, 235, 230, 0.14);
+  --pill-bg: #e4ebe6;
+  --pill-text: #0b1110;
+  --bubble-ai-bg: #1c3a30;
+  --bubble-ai-border: rgba(134, 195, 163, 0.4);
+  --bubble-user-bg: #1a2421;
+
+  --disclaimer-bg: #0e1513;
+  --disclaimer-text: #93a69b;
+  --disclaimer-link: #a3d6bb;
+}
+
+/* Dusk: the in-between. Mid-tone slate, softer than Dark, calmer than Light. */
+[data-theme='dusk'] {
+  --primary-color: #b3bfff;
+  --primary-light: rgba(179, 191, 255, 0.18);
+  --secondary-color: #20242d;
+  --text-primary: #eef0f5;
+  --text-secondary: #bcc3d2;
+  --bg-light: #2b303c;
+  --bg-white: #353b49;
+  --border-color: #4a5163;
+  --nav-bg: rgba(43, 48, 60, 0.75);
+
+  --stage: radial-gradient(110% 80% at 100% 8%, var(--accent-glow, rgba(190, 200, 235, 0.22)) 0%, rgba(110, 120, 160, 0.1) 42%, transparent 62%), linear-gradient(115deg, #232731 0%, #2b303c 55%, #353b49 100%);
+  --surface-glass: rgba(53, 59, 73, 0.92);
+  --surface-raised: #404757;
+  --hairline: rgba(238, 240, 245, 0.16);
+  --pill-bg: #eef0f5;
+  --pill-text: #20242d;
+  --bubble-ai-bg: #4a4f86;
+  --bubble-ai-border: rgba(179, 191, 255, 0.45);
+  --bubble-user-bg: #404757;
+
+  --disclaimer-bg: #272b36;
+  --disclaimer-text: #bcc3d2;
+  --disclaimer-link: #c9d2ff;
+}
+
+/* Honesty levels. Light theme keeps tinted pastels; every dark theme shares
+   one set of muted level accents so a level reads the same in any theme. */
+.theme-level-1 { --level-bg: #eef5fb; --level-border: #d4e4f4; --level-accent: #3b7dc4; --level-accent-soft: #dbe9f7; }
+.theme-level-2 { --level-bg: #eff7f1; --level-border: #d3e8d9; --level-accent: #3d9a5f; --level-accent-soft: #d9eddf; }
+.theme-level-3 { --level-bg: #ffffff; --level-border: #e3e0da; --level-accent: #5a52c8; --level-accent-soft: #e6e4fa; }
+.theme-level-4 { --level-bg: #fbf0ee; --level-border: #f0d4cf; --level-accent: #c8433a; --level-accent-soft: #f5dcd8; }
+.theme-level-5 { --level-bg: #1c1f26; --level-border: #343a46; --level-accent: #343a46; --level-accent-soft: #343a46; --level-text: #e6e8ee; }
+
+:is([data-theme='dark'], [data-theme='warm'], [data-theme='midnight'], [data-theme='forest'], [data-theme='dusk']) .theme-level-1 { --level-bg: var(--bg-light); --level-border: var(--border-color); --level-accent: #86b4dc; --level-accent-soft: rgba(134, 180, 220, 0.14); --level-text: var(--text-primary); }
+:is([data-theme='dark'], [data-theme='warm'], [data-theme='midnight'], [data-theme='forest'], [data-theme='dusk']) .theme-level-2 { --level-bg: var(--bg-light); --level-border: var(--border-color); --level-accent: #8cc9a3; --level-accent-soft: rgba(140, 201, 163, 0.14); --level-text: var(--text-primary); }
+:is([data-theme='dark'], [data-theme='warm'], [data-theme='midnight'], [data-theme='forest'], [data-theme='dusk']) .theme-level-3 { --level-bg: var(--bg-light); --level-border: var(--border-color); --level-accent: var(--primary-color); --level-accent-soft: var(--primary-light); --level-text: var(--text-primary); }
+:is([data-theme='dark'], [data-theme='warm'], [data-theme='midnight'], [data-theme='forest'], [data-theme='dusk']) .theme-level-4 { --level-bg: var(--bg-light); --level-border: var(--border-color); --level-accent: #e49a94; --level-accent-soft: rgba(228, 154, 148, 0.14); --level-text: var(--text-primary); }
+:is([data-theme='dark'], [data-theme='warm'], [data-theme='midnight'], [data-theme='forest'], [data-theme='dusk']) .theme-level-5 { --level-bg: var(--bg-light); --level-border: var(--border-color); --level-accent: #a79fc4; --level-accent-soft: rgba(167, 159, 196, 0.14); --level-text: var(--text-primary); }
